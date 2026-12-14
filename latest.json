@@ -1,0 +1,18 @@
+{
+  "schema": "lingwu-plugin-release/1",
+  "id": "lingwu-plugin-vetta",
+  "version": "0.1.0",
+  "pluginApiVersion": "^2.0.0",
+  "minHostVersion": "2.20.0",
+  "releasedAt": "2026-12-14",
+  "notes": [
+    "自动连接灵坞，无需配对",
+    "仅上报会话状态，不选择动作"
+  ],
+  "asset": {
+    "name": "lingwu-plugin-vetta-0.1.0.vettapkg",
+    "url": "https://github.com/Bsheepcoder/lingwu-plugin-vetta/releases/download/v0.1.0/lingwu-plugin-vetta-0.1.0.vettapkg",
+    "size": 115795,
+    "sha256": "4a6a49f8cdf4f62f1ce97033d8bc12895399abfb550a1e0dc8173475be1d4808"
+  }
+}

@@ -1,0 +1,35 @@
+name: Release plugin
+on:
+  push:
+    tags: ["v*"]
+permissions:
+  contents: write
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22, cache: npm }
+      - run: npm ci
+      - name: Version must match tag
+        run: |
+          TAG="${GITHUB_REF_NAME#v}"
+          PKG=$(node -p "require('./package.json').version")
+          PLUGIN=$(node -p "require('./plugin.json').version")
+          if [ "$PKG" != "$TAG" ] || [ "$PLUGIN" != "$TAG" ]; then
+            echo "package.json=$PKG plugin.json=$PLUGIN tag=$TAG 不一致"; exit 1
+          fi
+      - run: npm run check
+      - run: npm test
+      - run: npm run build
+      - name: Package vettapkg
+        run: |
+          mkdir -p out
+          zip -r "out/lingwu-plugin-vetta-${{ github.ref_name }}.vettapkg" plugin.json dist
+          node scripts/make-release-manifest.mjs "out/lingwu-plugin-vetta-${{ github.ref_name }}.vettapkg" "${GITHUB_REF_NAME#v}"
+      - uses: softprops/action-gh-release@v2
+        with:
+          files: |
+            out/*.vettapkg
+            latest.json
