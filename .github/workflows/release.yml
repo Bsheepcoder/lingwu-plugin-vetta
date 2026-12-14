@@ -25,9 +25,10 @@ jobs:
       - run: npm run build
       - name: Package vettapkg
         run: |
+          VER="${GITHUB_REF_NAME#v}"
           mkdir -p out
-          zip -r "out/lingwu-plugin-vetta-${{ github.ref_name }}.vettapkg" plugin.json dist
-          node scripts/make-release-manifest.mjs "out/lingwu-plugin-vetta-${{ github.ref_name }}.vettapkg" "${GITHUB_REF_NAME#v}"
+          zip -r "out/lingwu-plugin-vetta-${VER}.vettapkg" plugin.json dist
+          node scripts/make-release-manifest.mjs "out/lingwu-plugin-vetta-${VER}.vettapkg" "$VER"
       - uses: softprops/action-gh-release@v2
         with:
           files: |
